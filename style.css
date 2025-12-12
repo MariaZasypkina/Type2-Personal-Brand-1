@@ -53,13 +53,7 @@ header {
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: conic-gradient(
-    from 210deg,
-    #e3b873,
-    #9d7bff,
-    #48cdd9,
-    #e3b873
-  );
+  background: conic-gradient(from 210deg, #e3b873, #9d7bff, #48cdd9, #e3b873);
   position: relative;
   box-shadow: 0 0 0 2px rgba(227, 184, 115, 0.25),
     0 12px 24px rgba(0, 0, 0, 0.8);
@@ -215,9 +209,16 @@ main {
   position: absolute;
   inset: -40%;
   opacity: 0.18;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(227, 184, 115, 0.35), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(119, 173, 255, 0.38), transparent 55%);
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(227, 184, 115, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(119, 173, 255, 0.38),
+      transparent 55%
+    );
   mix-blend-mode: screen;
   transform-origin: center center;
   animation: swirl 28s linear infinite;
@@ -338,16 +339,12 @@ main {
   background: linear-gradient(135deg, #e3b873, #ffdd9e);
   color: #1b1408;
   font-weight: 600;
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.7),
-    0 0 0 1px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.7);
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.9),
-    0 0 0 1px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.7);
 }
 
 .btn-secondary {
@@ -386,26 +383,80 @@ main {
   background: rgba(163, 167, 181, 0.9);
 }
 
-/* availability widget */
-.availability-widget {
-  margin-top: 18px;
-  display: flex;
-  align-items: center;
+/* строка ПОД hero-top-row, если нужна (карусель+ещё что-то) */
+.hero-below-row {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
   gap: 12px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(70, 78, 120, 0.9);
-  background: radial-gradient(circle at top left, #141826, #080a12);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
-  max-width: 360px;
+  align-items: stretch;
 }
 
-.availability-copy {
+@media (max-width: 880px) {
+  .hero-below-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* КАРУСЕЛЬ */
+.hero-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-carousel-frame {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(57, 65, 110, 0.95);
+  background: radial-gradient(circle at top left, #181c2a, #05060a 70%);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.hero-carousel-strip {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  /* убираем flex-wrap и ширину 300% */
+}
+
+.hero-carousel-strip img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #05060a;
+  opacity: 0;
+  animation: fadeSlide 15s infinite;
+}
+
+.hero-carousel-strip img:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.hero-carousel-strip img:nth-child(2) {
+  animation-delay: 5s;
+}
+
+.hero-carousel-strip img:nth-child(3) {
+  animation-delay: 10s;
+}
+
+@keyframes fadeSlide {
+  0%   { opacity: 1; }
+  33%  { opacity: 1; }    /* видна 5 сек */
+  34%  { opacity: 0; }    /* исчезает */
+  100% { opacity: 0; }
+}
+
+.hero-carousel-caption {
+  margin-top: 6px;
   font-size: 11px;
   color: var(--text-muted);
 }
 
-.availability-label {
+.hero-info-label {
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -413,9 +464,14 @@ main {
   margin-bottom: 4px;
 }
 
-.availability-text {
+.hero-info-text {
   font-size: 12px;
   color: #f5f5f5;
+}
+
+/* секции правой колонки */
+.section {
+  margin-top: 18px;
 }
 
 .panel {
@@ -566,9 +622,7 @@ main {
   padding: 11px 11px 12px;
   cursor: pointer;
   overflow: hidden;
-  transition:
-    transform 0.18s ease-out,
-    box-shadow 0.18s ease-out,
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out,
     border-color 0.18s ease-out;
 }
 
@@ -616,10 +670,6 @@ main {
 
 .project-arrow {
   font-size: 14px;
-}
-
-.section {
-  margin-top: 18px;
 }
 
 .section-title-row {
@@ -798,9 +848,7 @@ main {
   color: #f5f5f5;
   font-size: 13px;
   outline: none;
-  transition:
-    border-color 0.16s ease-out,
-    box-shadow 0.16s ease-out,
+  transition: border-color 0.16s ease-out, box-shadow 0.16s ease-out,
     background 0.16s ease-out;
   width: 100%;
 }
@@ -836,28 +884,70 @@ footer {
   flex-wrap: wrap;
 }
 
-/* фиксированный широкий blob слева */
-.corner-orbit {
+/* вертикальный столбик слева */
+.left-rail {
   position: fixed;
   left: 50%;
-  transform: translateX(-56%);
-  top: 60%;
-  width: 520px;
-  height: 280px;
+  transform: translateX(-580px);
+  top: 0;
+  height: 100vh;
+  width: 40px;
   pointer-events: none;
-  opacity: 0.9;
-  mix-blend-mode: screen;
-  z-index: -1;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.corner-orbit canvas {
-  width: 100%;
-  height: 100%;
-  filter: blur(0.2px);
+.left-rail-line {
+  position: absolute;
+  width: 1px;
+  height: 72vh;
+  top: 6vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(227, 184, 115, 0) 0%,
+    rgba(227, 184, 115, 0.7) 35%,
+    rgba(111, 155, 255, 0.4) 70%,
+    rgba(227, 184, 115, 0) 100%
+  );
+  opacity: 0.7;
 }
 
-@media (max-width: 960px) {
-  .corner-orbit {
+.left-rail-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(163, 167, 181, 0.9);
+  transform: translateY(-4vh);
+}
+
+.left-rail-dots {
+  position: absolute;
+  bottom: 14vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.left-rail-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(163, 167, 181, 0.6);
+  background: radial-gradient(circle, rgba(163, 167, 181, 0.5), transparent);
+}
+
+.left-rail-dots .dot.active {
+  border-color: rgba(227, 184, 115, 0.95);
+  background: radial-gradient(circle, rgba(227, 184, 115, 0.9), transparent);
+  box-shadow: 0 0 0 4px rgba(227, 184, 115, 0.25);
+}
+
+@media (max-width: 300px) {
+  .left-rail {
     display: none;
   }
 }
